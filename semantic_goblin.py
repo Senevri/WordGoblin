@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import List, Optional
 import pickle
 from pathlib import Path
+from goblinlib import AGENT_WORDS, AUXILIARY_VERBS, POSSESSION_VERBS
 
 # ── Fact data structure ──────────────────────────────────────────────────────
 
@@ -52,21 +53,6 @@ KNOWN_ENTITIES = frozenset([
 
 # ── Word sets for pattern matching ──────────────────────────────────────────
 
-AGENT_WORDS = frozenset([
-    "I", "she", "he", "they", "we", "you", "it",
-    "that", "this", "my", "your", "their", "our",
-])
-
-AUXILIARY_VERBS = frozenset([
-    "am", "is", "are", "was", "were", "be", "been",
-    "being", "have", "has", "had", "do", "does", "did",
-    "can", "could", "may", "might", "must", "shall",
-    "should", "will", "would",
-])
-
-POSSESSION_VERBS = frozenset([
-    "have", "has", "had",
-])
 
 def _clean_preserve_case(s: str) -> str:
     """Clean string but preserve capitalization for known entities."""

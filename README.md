@@ -1,47 +1,61 @@
-# WordGoblin
+# Base Layer Tokenizer
 
-WordGoblin is a library for building and using "goblin" models that capture word or letter associations from text. These models can be used to generate coherent short phrases or sentences by walking through the association graph.
+A simple tokenizer for hierarchical composition, implemented at the base layer of the system.
 
-## Components
+## Overview
 
-### Goblins
+This project provides a `BaseTokenizer` class that discovers unique substrings (tokens) from a given text up to a specified maximum length. It also includes utilities for inferring occurrences of tokens within larger tokens.
 
-- **WordGoblin**: A model that captures associations between words. It builds a graph where words are nodes and associations (with weights) are edges.
-- **LetterGoblin**: A model that captures associations at the letter level (inherits from `WordGoblin`).
+## Features
 
-### Core Functionality
+- **Token Discovery**: Finds all unique tokens (substrings) in the input text up to `max_token_length`.
+- **Token Comparison**: Checks if one token contains another as a substring.
+- **Occurrence Inference**: Given a token's occurrence offset in the corpus, finds all relative offsets where a given token occurs inside it.
 
-- **Devour**: A utility to "devour" text files or directories and build goblin models. It can build word-level or letter-level models and combine them into a single model.
-- **Two-Word Search**: A way to generate coherent short phrases or sentences by walking the weighted association graph.
+## Installation
+
+No external dependencies required. Python 3.6+.
 
 ## Usage
 
-### Building a Model
+```python
+from baselayer import BaseTokenizer
 
-To build a word-level model from a text file:
-```bash
-python devour.py <text_file> --level word
+# Create a tokenizer for the text "hello" with max token length 3
+tokenizer = BaseTokenizer(text="hello", max_token_length=3)
+tokens = tokenizer.discover()
+print(tokens)  # list of Token objects
+
+# Find token for a specific content
+token = tokenizer.get_token_for_content(b"ell")
 ```
 
-To build a letter-level model:
+## Classes
+
+### `Token`
+
+Represents a token with:
+- `id`: Unique identifier.
+- `content`: Exact byte content (UTF-8 encoded).
+
+### `BaseTokenizer`
+
+Main class for discovering tokens.
+
+### `CorpusState`
+
+Statistics about processed corpus:
+- `original_size_bytes`: Size of original input in bytes.
+- `unique_tokens_count`: Number of unique tokens discovered.
+
+## Testing
+
+Run tests with:
+
 ```bash
-python devour.py <text_file> --level letter
+python -m unittest tests.test_base_tokenizer
 ```
 
-To build a combined model from a directory of text files:
-```bash
-python devour.py <directory> --level word
-```
+## Benchmarking
 
-### Generating Phrases
-
-You can use `twowordgoblin.py` to generate random phrases or sentences from a built model:
-
-```bash
-python twowordgoblin.py --n 10 --max_words 8
-```
-
-## File Formats
-
-- `.pickle`: Word-level goblin model.
-- `.letterpickle`: Letter-level goblin model.
+Measure performance by timing token discovery and occurrence inference on large texts. Use `time` module or profiling tools.

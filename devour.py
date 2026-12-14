@@ -121,6 +121,7 @@ def build_goblins(directory, level="word"):
 
     paths = list(directory.glob("*.txt"))
     paths.extend(list(directory.glob("*.md")))
+    paths.extend(list(directory.glob("*.py")))
 
     print(f"{len(paths)} text files to process ({level})")
 

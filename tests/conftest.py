@@ -7,9 +7,12 @@ from logging import getLogger
 log = getLogger(__name__)
 
 SCRIPT_ROOT = Path(__file__).resolve().parent.parent
+SRC_ROOT = SCRIPT_ROOT / "src"
 
 if SCRIPT_ROOT not in sys.path:
     sys.path.insert(0, str(SCRIPT_ROOT))
+if SRC_ROOT not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
 
 from wordgoblins import WordGoblin
 

@@ -1,3 +1,7 @@
 *.pickle
 text_and_pickles/
 __pycache__/
+Aria/
+gamelogs/
+logs/
+Aisling/
